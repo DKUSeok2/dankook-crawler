@@ -65,9 +65,14 @@ jobs:
             --noconfirm \
             main.py
 
+      - name: .app 압축
+        run: |
+          cd dist
+          zip -r "단국대첨부파일다운로더-macOS.zip" "단국대첨부파일다운로더.app"
+
       - name: 빌드 결과 업로드
         uses: actions/upload-artifact@v4
         with:
           name: 단국대첨부파일다운로더-macOS
-          path: dist/단국대첨부파일다운로더.app
+          path: dist/단국대첨부파일다운로더-macOS.zip
           retention-days: 30

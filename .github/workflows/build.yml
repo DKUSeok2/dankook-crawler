@@ -1,0 +1,73 @@
+name: Build
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python 설치
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: uv 설치
+        uses: astral-sh/setup-uv@v4
+
+      - name: 의존성 설치
+        run: uv sync
+
+      - name: PyInstaller 빌드
+        run: |
+          uv run pyinstaller `
+            --name "단국대첨부파일다운로더" `
+            --windowed `
+            --onedir `
+            --clean `
+            --noconfirm `
+            main.py
+
+      - name: 빌드 결과 업로드
+        uses: actions/upload-artifact@v4
+        with:
+          name: 단국대첨부파일다운로더-Windows
+          path: dist/단국대첨부파일다운로더/
+          retention-days: 30
+
+  build-mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python 설치
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: uv 설치
+        uses: astral-sh/setup-uv@v4
+
+      - name: 의존성 설치
+        run: uv sync
+
+      - name: PyInstaller 빌드
+        run: |
+          uv run pyinstaller \
+            --name "단국대첨부파일다운로더" \
+            --windowed \
+            --onedir \
+            --clean \
+            --noconfirm \
+            main.py
+
+      - name: 빌드 결과 업로드
+        uses: actions/upload-artifact@v4
+        with:
+          name: 단국대첨부파일다운로더-macOS
+          path: dist/단국대첨부파일다운로더.app
+          retention-days: 30

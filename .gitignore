@@ -1,0 +1,16 @@
+# 빌드 결과물
+build/
+dist/
+*.spec
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# macOS
+.DS_Store
+
+# uv
+.python-version

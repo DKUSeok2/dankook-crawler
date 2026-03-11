@@ -104,7 +104,7 @@ class MainWindow(QMainWindow):
         folder_box = QGroupBox('저장 폴더')
         folder_inner = QHBoxLayout(folder_box)
         self.folder_input = QLineEdit()
-        default = os.path.join(os.path.expanduser('~'), 'Downloads', 'dankook_files')
+        default = os.path.join(os.path.expanduser('~'), 'Downloads', 'dankook_notices')
         self.folder_input.setText(default)
         browse_btn = QPushButton('찾아보기')
         browse_btn.setFixedWidth(80)
